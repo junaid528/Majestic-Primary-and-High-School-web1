@@ -1,0 +1,835 @@
+/* ==========================================================================
+   🏫 MAJESTIC PRIMARY & HIGH SCHOOL - PREMIUM REDESIGNED HEADER STYLES
+   ========================================================================== */
+
+:root {
+    --header-navy: #0f172a;        /* Deep Navy Blue */
+    --header-navy-light: #1e293b;  /* Slate/Navy shade */
+    --header-green: #059669;       /* Emerald Green Accent */
+    --header-green-light: #10b981; /* Lighter Emerald */
+    --header-gold: #f59e0b;        /* Amber/Gold Accent */
+    --header-white: #ffffff;
+    --header-gray: #475569;
+    --header-light-bg: #f8fafc;
+    --header-border: rgba(15, 23, 42, 0.08);
+    --header-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --header-shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --header-shadow-md: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   CUSTOM CSS TOOLTIPS (Highly polished, CSS-only, no Javascript)
+   -------------------------------------------------------------------------- */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background-color: var(--header-navy);
+    color: var(--header-white);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    z-index: 1200;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.3px;
+    text-transform: none;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   1. TOP INFORMATION BAR (Slim Professional Dark Blue Bar)
+   -------------------------------------------------------------------------- */
+.redesigned-top-bar {
+    background-color: var(--header-navy);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+    font-weight: 500;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1090;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.top-bar-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Elegant circular icon buttons for Top Bar Left */
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    transition: var(--header-transition);
+    text-decoration: none;
+}
+
+.info-icon-btn:hover {
+    background-color: var(--header-green);
+    color: var(--header-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+.info-icon-btn i {
+    font-size: 0.85rem;
+}
+
+.top-bar-center {
+    flex-grow: 1;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.portal-logins {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    padding-right: 24px;
+}
+
+.portal-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: var(--header-transition);
+}
+
+.portal-link:hover {
+    color: var(--header-gold);
+}
+
+.portal-logins .divider {
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.social-circles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-circles a {
+    color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: var(--header-transition);
+}
+
+.social-circles a:hover {
+    background-color: var(--header-green);
+    color: var(--header-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN BRANDING SECTION (Clean White Branding Area - Center-Aligned via Grid)
+   -------------------------------------------------------------------------- */
+.redesigned-branding-strip {
+    background-color: var(--header-white);
+    padding: 12px 40px;
+    border-bottom: 1px solid var(--header-border);
+    position: relative;
+    z-index: 1080;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.branding-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* Centering center column precisely */
+    align-items: center;
+}
+
+/* School Logo on LEFT */
+.branding-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.branding-logo img {
+    height: 135px; /* Noticeably increased size by ~40% (95px to 135px) for outstanding premium branding */
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transition: var(--header-transition);
+}
+
+.branding-logo a:hover img {
+    transform: scale(1.02);
+}
+
+/* Centered school name and motto */
+.branding-title-area {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.branding-main-title {
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    font-weight: 800;
+    color: var(--header-navy);
+    margin: 0;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.motto-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+    width: 100%;
+}
+
+.motto-side-line {
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--header-green), transparent);
+    flex-grow: 1;
+    max-width: 100px;
+}
+
+.branding-motto {
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    font-weight: 600;
+    color: var(--header-green);
+    margin: 0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Invisible spacer to balance the left logo and keep the center text perfectly centered */
+.branding-right-spacer {
+    display: block;
+    width: 100%;
+    height: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   3. MAIN NAVIGATION (Single Row, Flexbox, No Text Wrapping, Equal Spacing)
+   -------------------------------------------------------------------------- */
+.redesigned-navbar {
+    background-color: var(--header-white);
+    border-bottom: 1px solid var(--header-border);
+    position: sticky;
+    top: 0;
+    z-index: 1070;
+    box-shadow: var(--header-shadow-sm);
+    transition: var(--header-transition);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px; /* Slim modern navigation row */
+    transition: var(--header-transition);
+    gap: 15px;
+}
+
+.navbar-left-spacer {
+    display: block;
+    flex: 1 1 50px;
+    max-width: 140px; /* Shifts centered navigation slightly to the left */
+}
+
+/* Flex layout with gap spacing instead of margins */
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: clamp(12px, 1.45vw, 24px); /* Very generous spacing between nav tabs */
+    height: 100%;
+    flex-wrap: nowrap; /* Strictly single row */
+    flex: 3 1 auto; /* Grow and shrink dynamically */
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    white-space: nowrap; /* Strictly prevent any text wrapping */
+}
+
+.nav-item > a {
+    color: var(--header-navy);
+    font-size: clamp(12.5px, 0.82vw, 14.5px); /* Responsive font size to prevent overlapping */
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 18px 2px;
+    height: 100%;
+    position: relative;
+    transition: var(--header-transition);
+    white-space: nowrap;
+}
+
+/* Elegant Underline animation from center */
+.nav-item > a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: var(--header-green);
+    transform: translateX(-50%);
+    transition: var(--header-transition);
+    border-radius: 99px;
+}
+
+.nav-item:hover > a {
+    color: var(--header-green);
+}
+
+.nav-item:hover > a::after,
+.nav-item.active > a::after {
+    width: 100%;
+}
+
+.nav-item.active > a {
+    color: var(--header-green);
+}
+
+.nav-item > a i {
+    font-size: 0.65rem;
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover > a i {
+    transform: translateY(1px);
+}
+
+/* Dropdown menu boxes */
+.nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background-color: var(--header-white);
+    border: 1px solid var(--header-border);
+    box-shadow: var(--header-shadow-md);
+    border-radius: 8px;
+    min-width: 230px;
+    padding: 8px 0;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(8px);
+    transition: var(--header-transition);
+    z-index: 1085;
+}
+
+.nav-item:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown li {
+    width: 100%;
+}
+
+.nav-dropdown li a {
+    display: block;
+    padding: 8px 18px;
+    color: var(--header-navy-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--header-transition);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.nav-dropdown li a:hover {
+    background-color: var(--header-light-bg);
+    color: var(--header-green);
+    padding-left: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   4. NAVIGATION ACTIONS (Enquire Now Button on the right)
+   -------------------------------------------------------------------------- */
+.navbar-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px; /* Generous spacing between Login and Enquire Now buttons */
+    flex: 1 0 auto; /* Keep action buttons fully visible and never wrapped */
+    max-width: 250px;
+}
+
+/* Redesigned Login Button (Premium Outline Style) */
+.navbar-login-btn {
+    color: var(--header-navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 1.5px solid var(--header-navy);
+    background: transparent;
+    transition: var(--header-transition);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.navbar-login-btn:hover {
+    background-color: var(--header-navy);
+    color: var(--header-white);
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Redesigned Enquire Now Button (Green Gradient) */
+.navbar-enquire-btn {
+    background: linear-gradient(135deg, var(--header-green) 0%, var(--header-green-light) 100%);
+    color: var(--header-white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+    transition: var(--header-transition);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.navbar-enquire-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    filter: brightness(1.04);
+}
+
+/* Sticky Navbar Scrolling Shrink Effect */
+.redesigned-navbar.scrolled {
+    box-shadow: var(--header-shadow-md);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+}
+
+.redesigned-navbar.scrolled .navbar-container {
+    height: 52px; /* Reduce height smoothly */
+}
+
+.redesigned-navbar.scrolled .nav-item > a {
+    padding: 14px 2px;
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE HEADER (Priscilla-Perfect Mobile Redesign with Paralell Grid)
+   -------------------------------------------------------------------------- */
+.redesigned-mobile-header {
+    display: none; /* Desktop hidden */
+    background-color: var(--header-white);
+    border-bottom: 1px solid var(--header-border);
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    box-shadow: var(--header-shadow-sm);
+    transition: var(--header-transition);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.mobile-header-container {
+    height: 80px; /* High enough to fit Title, Tagline and Larger Logo beautifully */
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 75px 1fr 75px; /* Ensures Center Title is mathematically 100% centered! */
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+/* Left: Large Crisp Logo */
+.mobile-logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.mobile-logo-area img {
+    height: 64px; /* Noticeably increased for better visibility and compliance */
+    width: auto;
+    object-fit: contain;
+    max-width: 100%;
+    display: block;
+}
+
+/* Center: Centered School Name & Tagline */
+.mobile-title-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.mobile-main-title {
+    font-size: clamp(0.85rem, 3.8vw, 1.25rem);
+    font-weight: 800;
+    color: var(--header-navy);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    font-family: 'Poppins', sans-serif;
+}
+
+.mobile-motto {
+    font-size: clamp(0.5rem, 2vw, 0.72rem);
+    font-weight: 600;
+    color: var(--header-green);
+    margin: 3px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    line-height: 1.1;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Right: Hamburger Menu on same horizontal line */
+.mobile-header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.mobile-hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+}
+
+.mobile-hamburger-btn span {
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--header-navy);
+    border-radius: 99px;
+    transition: var(--header-transition);
+}
+
+/* Active hamburger states */
+.mobile-hamburger-btn.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVENESS & MEDIA QUERIES (Zero Layout Issues!)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .nav-links {
+        gap: 8px;
+    }
+    .nav-item > a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    /* Show the top bar with circular icons on mobile */
+    .redesigned-top-bar {
+        display: flex !important;
+        background-color: var(--header-navy) !important;
+        padding: 8px 0 !important;
+        height: auto !important;
+        position: relative !important;
+        z-index: 1085 !important;
+    }
+
+    .redesigned-top-bar .top-bar-container {
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 0 16px !important;
+    }
+
+    .redesigned-top-bar .top-bar-left {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+
+    .redesigned-top-bar .info-icon-btn {
+        width: 38px !important;
+        height: 38px !important;
+        background-color: #1e293b !important; /* Circular button background */
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #f59e0b !important; /* Yellow-orange icons matching screenshot */
+        font-size: 1.05rem !important;
+        text-decoration: none !important;
+        transition: transform 0.2s ease, background-color 0.2s ease !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .redesigned-top-bar .info-icon-btn:hover {
+        background-color: #334155 !important;
+        transform: scale(1.05) !important;
+    }
+
+    .redesigned-top-bar .top-bar-right {
+        display: none !important; /* Hide other elements on mobile top bar */
+    }
+
+    /* Hide separate desktop branding strip completely on mobile to prevent duplicate branding */
+    .redesigned-branding-strip {
+        display: none !important;
+    }
+
+    /* Hide desktop navbar completely on mobile */
+    .redesigned-navbar {
+        display: none !important;
+    }
+
+    /* Redesigned mobile sticky header show */
+    .redesigned-mobile-header {
+        display: block !important;
+        background-color: var(--header-white) !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10000 !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1) !important; /* Premium bottom shadow */
+        border-bottom: none !important;
+    }
+
+    /* Navy Blue, Green, Gold, Red 4-Segment Accent Border strip at bottom of mobile header */
+    .redesigned-mobile-header::after {
+        content: '' !important;
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 6px !important;
+        background: linear-gradient(to right, #003366 0%, #003366 25%, #059669 25%, #059669 50%, #f59e0b 50%, #f59e0b 75%, #dc2626 75%, #dc2626 100%) !important;
+        display: block !important;
+    }
+
+    .mobile-header-container {
+        display: grid !important;
+        grid-template-areas: 
+            "title title"
+            "logo hamburger" !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto !important;
+        height: auto !important;
+        padding: 10px 16px 14px 16px !important; /* Balanced padding */
+        row-gap: 6px !important; /* Reduced row-gap to remove unnecessary empty spacing */
+        width: 100% !important;
+    }
+
+    .mobile-logo-area {
+        grid-area: logo !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+    }
+
+    .mobile-logo-area img {
+        height: 75px !important; /* Noticeably increased size by ~40% (was 54px, now 75px) for excellent brand visibility */
+        width: auto !important;
+        max-width: 100% !important;
+        display: block !important;
+        object-fit: contain !important;
+    }
+
+    .redesigned-mobile-header .mobile-title-area {
+        grid-area: title !important;
+        display: flex !important; /* Make sure the title area is fully visible and centered */
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        margin-bottom: 2px !important;
+    }
+
+    .redesigned-mobile-header .mobile-main-title {
+        font-size: clamp(10px, 3.8vw, 15px) !important; /* Perfectly responsive display heading preventing text wrapping or clipping */
+        font-weight: 900 !important;
+        color: var(--header-navy) !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+        text-transform: uppercase !important;
+        font-family: 'Poppins', sans-serif !important;
+        white-space: nowrap !important;
+    }
+
+    .redesigned-mobile-header .mobile-motto {
+        font-size: clamp(7px, 2vw, 9.5px) !important; /* Responsive tagline size */
+        font-weight: 800 !important;
+        color: var(--header-green) !important; /* Brand green */
+        letter-spacing: 0.8px !important;
+        line-height: 1.2 !important;
+        margin: 3px 0 0 0 !important;
+        text-transform: uppercase !important;
+        font-family: 'Poppins', sans-serif !important;
+        white-space: nowrap !important;
+    }
+
+    .mobile-header-right {
+        grid-area: hamburger !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+    }
+}
+
+/* Mobile full-screen drawer overlays styling overrides to match school brand */
+.nav-menu {
+    background: var(--header-navy) !important;
+    color: var(--header-white) !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.mobile-drawer-header {
+    background: var(--header-navy-light) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-drawer-title {
+    color: var(--header-white) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+}
+
+.mobile-drawer-subtitle {
+    color: var(--header-green-light) !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 1.5px !important;
+}
+
+.mobile-menu-list a {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
+
+.mobile-menu-list a:hover {
+    color: var(--header-green-light) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.mobile-menu-list .dropdown-menu {
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.mobile-menu-list .dropdown-menu a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+}
+
+.mobile-menu-list .dropdown-menu a:hover {
+    color: var(--header-green-light) !important;
+}
+
+.mobile-close-btn {
+    color: var(--header-white) !important;
+}
+
+.mobile-close-btn:hover {
+    color: var(--header-gold) !important;
+}
